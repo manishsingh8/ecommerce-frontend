@@ -21,29 +21,29 @@ export default function LoginPage() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
-    try {
-      const { data } = await signin({
-        variables: {
-          email,
-          password,
-        },
-      });
+  //   try {
+  //     const { data } = await signin({
+  //       variables: {
+  //         email,
+  //         password,
+  //       },
+  //     });
 
-      const result = data.signin;
+  //     const result = data.signin;
 
-      localStorage.setItem("token", result.token);
+  //     localStorage.setItem("token", result.token);
 
-      dispatch(
-        loginSuccess({
-          user: result.user,
-          token: result.token,
-        }),
-      );
+  //     dispatch(
+  //       loginSuccess({
+  //         user: result.user,
+  //         token: result.token,
+  //       }),
+  //     );
 
-      router.push("/dashboard");
-    } catch (error: any) {
-      alert(error.message);
-    }
+  //     router.push("/dashboard");
+  //   } catch (error: any) {
+  //     alert(error.message);
+  //   }
   };
 
   return (

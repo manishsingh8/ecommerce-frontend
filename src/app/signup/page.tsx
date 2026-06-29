@@ -30,30 +30,30 @@ export default function SignupPage() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
-    try {
-      const { data } = await signup({
-        variables: {
-          name: formData.name,
-          email: formData.email,
-          password: formData.password,
-        },
-      });
+    // try {
+    //   const { data } = await signup({
+    //     variables: {
+    //       name: formData.name,
+    //       email: formData.email,
+    //       password: formData.password,
+    //     },
+    //   });
 
-      const result = data.signup;
+    //   const result = data.signup;
 
-      localStorage.setItem("token", result.token);
+    //   localStorage.setItem("token", result.token);
 
-      dispatch(
-        loginSuccess({
-          user: result.user,
-          token: result.token,
-        }),
-      );
+    //   dispatch(
+    //     loginSuccess({
+    //       user: result.user,
+    //       token: result.token,
+    //     }),
+    //   );
 
-      router.push("/dashboard");
-    } catch (error: any) {
-      alert(error.message);
-    }
+    //   router.push("/dashboard");
+    // } catch (error: any) {
+    //   alert(error.message);
+    // }
   };
 
   return (
