@@ -18,8 +18,8 @@ export default function LoginPage() {
 
   const [signin, { loading }] = useMutation(SIGNIN_MUTATION);
 
-  // const handleSubmit = async (e: React.FormEvent) => {
-  //   e.preventDefault();
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
 
   //   try {
   //     const { data } = await signin({
@@ -44,7 +44,7 @@ export default function LoginPage() {
   //   } catch (error: any) {
   //     alert(error.message);
   //   }
-  // };
+  };
 
   return (
     <div className="flex items-center justify-center min-h-screen">
