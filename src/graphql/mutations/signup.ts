@@ -20,22 +20,3 @@ export const SIGNUP_MUTATION = gql`
     }
   }
 `;
-
-export const SIGNIN_MUTATION = gql`
-  mutation Signin(
-    $email: String!
-    $password: String!
-  ) {
-    signin(
-      email: $email
-      password: $password
-    ) {
-      token
-      user {
-        id
-        name
-        email
-      }
-    }
-  }
-`;
