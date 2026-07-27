@@ -238,7 +238,7 @@ const handleAddressChange = (
           type="button"
           onClick={handleSave}
           disabled={updating}
-          className="mt-10 rounded-lg bg-black px-8 py-3 text-white disabled:cursor-not-allowed disabled:opacity-50"
+          className="mt-10 rounded-lg bg-black px-8 py-3 text-white disabled:cursor-not-allowed disabled:opacity-50 cursor-pointer"
         >
           {updating ? "Saving..." : "Save Changes"}
         </button>

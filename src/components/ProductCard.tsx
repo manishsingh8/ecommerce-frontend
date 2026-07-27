@@ -56,7 +56,7 @@ export default function ProductCard({
           </span>
 
           <button
-            className="rounded-lg bg-black px-4 py-2 text-white transition hover:bg-gray-800"
+            className="rounded-lg bg-black px-4 py-2 text-white transition hover:bg-gray-800 cursor-pointer"
             disabled={product.stock === 0}
           >
             Add to Cart

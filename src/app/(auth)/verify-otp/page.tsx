@@ -178,7 +178,7 @@ export default function VerifyOtpPage() {
         <button
           type="submit"
           disabled={loading}
-          className="w-full rounded-lg bg-black py-3 text-white"
+          className="w-full rounded-lg bg-black py-3 text-white cusros-pointer"
         >
           {loading ? "Verifying..." : "Verify OTP"}
         </button>

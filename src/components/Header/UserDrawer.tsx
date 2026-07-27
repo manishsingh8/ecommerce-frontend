@@ -92,7 +92,7 @@ export default function UserDrawer({
             <div className="mt-10 space-y-3">
               <button
                 onClick={handleProfile}
-                className="flex w-full items-center gap-3 rounded-md p-3 hover:bg-gray-100"
+                className="flex w-full items-center gap-3 rounded-md p-3 hover:bg-gray-100 cursor-pointer"
               >
                 <User size={18} />
                 My Profile
@@ -100,7 +100,7 @@ export default function UserDrawer({
 
               <button
                 onClick={handleOrders}
-                className="flex w-full items-center gap-3 rounded-md p-3 hover:bg-gray-100"
+                className="flex w-full items-center gap-3 rounded-md p-3 hover:bg-gray-100 cursor-pointer"
               >
                 <Mail size={18} />
                 Orders
@@ -108,7 +108,7 @@ export default function UserDrawer({
 
               <button
                 onClick={handleLogout}
-                className="flex w-full items-center gap-3 rounded-md p-3 text-red-600 hover:bg-red-50"
+                className="flex w-full items-center gap-3 rounded-md p-3 text-red-600 hover:bg-red-50 cursor-pointer"
               >
                 <LogOut size={18} />
                 Logout
