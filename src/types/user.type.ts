@@ -20,3 +20,7 @@ export interface User {
   role: string;
   addresses: Address[];
 }
+
+export interface MeResponse {
+  me: User;
+}

@@ -24,8 +24,8 @@ return (
  <div className="container mx-auto py-10">
       <ProductGrid products={products} />
       <Pagination
-        currentPage={data.products.currentPage}
-        totalPages={data.products.totalPages}
+        currentPage={data?.products?.currentPage ?? 1}
+        totalPages={data?.products?.totalPages ?? 1}
         onPageChange={setPage}
       />
     </div>

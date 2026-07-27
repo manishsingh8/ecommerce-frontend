@@ -10,5 +10,10 @@ export interface Product {
 }
 
 export interface ProductsResponse {
-  products: Product[];
+  products: {
+    products: Product[];
+    totalProducts: number;
+    totalPages: number;
+    currentPage: number;
+  };
 }

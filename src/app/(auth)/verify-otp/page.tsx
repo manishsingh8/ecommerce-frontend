@@ -8,16 +8,57 @@ import { VERIFY_OTP_MUTATION } from "@/graphql/mutations/verifyOTP";
 import { loginSuccess } from "@/redux/slices/authSlice";
 import { RESEND_LOGIN_OTP } from "@/graphql/mutations/resendOTP";
 
+export interface Address {
+  id: string;
+  fullName: string;
+  phone: string;
+  addressLine1: string;
+  addressLine2?: string;
+  city: string;
+  state: string;
+  country: string;
+  pincode: string;
+  isDefault: boolean;
+}
+
+export interface User {
+  id: string;
+  name: string;
+  email: string;
+  phone?: string;
+  avatar?: string;
+  role: "user" | "admin";
+  addresses: Address[];
+}
+
+export interface VerifyLoginOtpResponse {
+  verifyLoginOTP: {
+    token: string;
+    user: User;
+  };
+}
+
+export interface ResendLoginOtpResponse {
+  resendLoginOTP: {
+    success: boolean;
+    message: string;
+  };
+}
+
 export default function VerifyOtpPage() {
   const router = useRouter();
   const dispatch = useDispatch();
-
   const [otp, setOtp] = useState("");
   const [email, setEmail] = useState("");
-  const [resendOTP, { loading: resendLoading }] = useMutation(RESEND_LOGIN_OTP);
   const [timeLeft, setTimeLeft] = useState(60);
-const [canResend, setCanResend] = useState(false);
-const [verifyOtp, { loading }] = useMutation(VERIFY_OTP_MUTATION);
+  const [canResend, setCanResend] = useState(false);
+  const [resendOTP, { loading: resendLoading }] =
+    useMutation<ResendLoginOtpResponse>(RESEND_LOGIN_OTP);
+  const [verifyOtp, { loading }] = useMutation<VerifyLoginOtpResponse>(
+    VERIFY_OTP_MUTATION
+  );
+
+
 
  useEffect(() => {
   const storedEmail = sessionStorage.getItem("otpEmail");
@@ -61,33 +102,37 @@ const [verifyOtp, { loading }] = useMutation(VERIFY_OTP_MUTATION);
 }, [canResend]);
 
 
-  const handleVerify = async (e: React.FormEvent) => {
-    e.preventDefault();
-    try {
-      const { data } = await verifyOtp({
-        variables: {
-          email,
-          otp,
-        },
-      });
-      const result = data?.verifyLoginOTP;
+  const handleVerify = async (e: React.FormEvent<HTMLFormElement>) => {
+  e.preventDefault();
+  try {
+    const { data } = await verifyOtp({
+      variables: {
+        email,
+        otp,
+      },
+    });
 
-      localStorage.setItem("token", result.token);
+    if (!data) return;
 
-      dispatch(
-        loginSuccess({
-          user: result.user,
-          token: result.token,
-        }),
-      );
+    const { token, user } = data.verifyLoginOTP;
 
-      sessionStorage.removeItem("otpEmail");
+    localStorage.setItem("token", token);
 
-      router.push("/dashboard");
-    } catch (err: any) {
-      alert(err.message);
-    }
-  };
+    dispatch(
+      loginSuccess({
+        user,
+        token,
+      })
+    );
+
+    sessionStorage.removeItem("otpEmail");
+    sessionStorage.removeItem("otpSentAt");
+
+    router.push("/dashboard");
+  } catch (err: any) {
+    alert(err.message);
+  }
+};
   const handleResendOTP = async () => {
   try {
     const { data } = await resendOTP({
@@ -96,7 +141,7 @@ const [verifyOtp, { loading }] = useMutation(VERIFY_OTP_MUTATION);
       },
     });
 
-    alert(data.resendLoginOTP.message);
+    alert(data?.resendLoginOTP.message);
 
     sessionStorage.setItem("otpSentAt", Date.now().toString());
 

@@ -155,7 +155,7 @@ const handleAddressChange = (
           />
 
           <input
-            value={data.me.email}
+            value={data?.me?.email ?? ""}
             disabled
             className="cursor-not-allowed rounded-md border bg-gray-100 p-3"
           />

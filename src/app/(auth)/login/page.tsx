@@ -28,7 +28,7 @@ export default function LoginPage() {
           password,
         },
       });
-      const result = data.signin;
+      // const result = data.signin;
       sessionStorage.setItem("otpEmail", email);
       sessionStorage.setItem("otpSentAt", Date.now().toString());
       router.push("/verify-otp");
