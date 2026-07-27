@@ -4,9 +4,20 @@ import { useState } from "react";
 import { useMutation } from "@apollo/client/react";
 import { useDispatch } from "react-redux";
 import { useRouter } from "next/navigation";
-
-import { SIGNUP_MUTATION } from "@/graphql/mutations/auth";
+import { SIGNUP_MUTATION } from "@/graphql/mutations/signup"; 
 import { loginSuccess } from "@/redux/slices/authSlice";
+
+
+interface SignupResponse {
+  signup: {
+    token: string;
+    user: {
+      id: string;
+      name: string;
+      email: string;
+    };
+  };
+}
 
 export default function SignupPage() {
   const router = useRouter();
@@ -18,7 +29,7 @@ export default function SignupPage() {
     password: "",
   });
 
-  const [signup, { loading }] = useMutation(SIGNUP_MUTATION);
+  const [signup, { loading }] = useMutation<SignupResponse>(SIGNUP_MUTATION);
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setFormData({
@@ -27,34 +38,38 @@ export default function SignupPage() {
     });
   };
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+  e.preventDefault();
 
-    // try {
-    //   const { data } = await signup({
-    //     variables: {
-    //       name: formData.name,
-    //       email: formData.email,
-    //       password: formData.password,
-    //     },
-    //   });
+  try {
+    const { data } = await signup({
+      variables: {
+        name: formData.name,
+        email: formData.email,
+        password: formData.password,
+      },
+    });
 
-    //   const result = data.signup;
+    if (!data) return;
 
-    //   localStorage.setItem("token", result.token);
+    const result = data.signup;
 
-    //   dispatch(
-    //     loginSuccess({
-    //       user: result.user,
-    //       token: result.token,
-    //     }),
-    //   );
+    localStorage.setItem("token", result.token);
 
-    //   router.push("/dashboard");
-    // } catch (error: any) {
-    //   alert(error.message);
-    // }
-  };
+    dispatch(
+      loginSuccess({
+        user: result.user,
+        token: result.token,
+      })
+    );
+
+    router.push("/login");
+  } catch (error) {
+    if (error instanceof Error) {
+      alert(error.message);
+    }
+  }
+};
 
   return (
     <div className="flex items-center justify-center min-h-screen">

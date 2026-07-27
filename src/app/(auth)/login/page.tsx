@@ -5,7 +5,7 @@ import { useMutation } from "@apollo/client/react";
 import { useDispatch } from "react-redux";
 import { useRouter } from "next/navigation";
 
-import { SIGNIN_MUTATION } from "@/graphql/mutations/auth";
+import { SIGNIN_MUTATION } from "@/graphql/mutations/signin";
 import { loginSuccess } from "@/redux/slices/authSlice";
 import Link from "next/link";
 
@@ -21,29 +21,20 @@ export default function LoginPage() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
-  //   try {
-  //     const { data } = await signin({
-  //       variables: {
-  //         email,
-  //         password,
-  //       },
-  //     });
-
-  //     const result = data.signin;
-
-  //     localStorage.setItem("token", result.token);
-
-  //     dispatch(
-  //       loginSuccess({
-  //         user: result.user,
-  //         token: result.token,
-  //       }),
-  //     );
-
-  //     router.push("/dashboard");
-  //   } catch (error: any) {
-  //     alert(error.message);
-  //   }
+    try {
+      const { data } = await signin({
+        variables: {
+          email,
+          password,
+        },
+      });
+      // const result = data.signin;
+      sessionStorage.setItem("otpEmail", email);
+      sessionStorage.setItem("otpSentAt", Date.now().toString());
+      router.push("/verify-otp");
+    } catch (error: any) {
+      alert(error.message);
+    }
   };
 
   return (
