@@ -9,6 +9,7 @@ const httpLink = new HttpLink({
   uri: process.env.NEXT_PUBLIC_GRAPHQL_URL,
 });
 
+
 const authLink = setContext((_, { headers }) => {
   const token =
     typeof window !== "undefined"

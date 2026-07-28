@@ -1,11 +1,15 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect,useRef } from "react";
 import { useMe } from "@/hooks/useMe";
 import { useUpdateProfile } from "@/hooks/useUpdateProfile";
+import { Camera } from "lucide-react";
+import { uploadImage } from "@/services/cloudinary";
 
 export default function ProfilePage() {
   const { data, loading } = useMe();
+  const [selectedFile, setSelectedFile] = useState<File | null>(null);
+  const fileInputRef = useRef<HTMLInputElement>(null);
   const [updateProfile, { loading: updating }] = useUpdateProfile();
 
   const [formData, setFormData] = useState({
@@ -81,21 +85,57 @@ const handleAddressChange = (
 
   const handleSave = async () => {
   try {
+    let avatarUrl = formData.avatar;
+
+    if (selectedFile) {
+      avatarUrl = await uploadImage(selectedFile);
+    }
+
     await updateProfile({
       variables: {
         input: {
           name: formData.name,
           phone: formData.phone,
-          avatar: formData.avatar,
+          avatar: avatarUrl,
           addresses: formData.addresses,
         },
       },
     });
 
+    setSelectedFile(null);
+
+    setFormData((prev) => ({
+      ...prev,
+      avatar: avatarUrl,
+    }));
+
     alert("Profile updated successfully!");
   } catch (error: any) {
     alert(error.message);
   }
+};
+  const handleImageSelect = (
+  e: React.ChangeEvent<HTMLInputElement>
+) => {
+  const file = e.target.files?.[0];
+
+  if (!file) return;
+
+  if (!file.type.startsWith("image/")) {
+    alert("Please select a valid image.");
+    return;
+  }
+
+  setSelectedFile(file);
+
+  setFormData((prev) => ({
+    ...prev,
+    avatar: URL.createObjectURL(file),
+  }));
+};
+
+  const handleCameraClick = () => {
+    fileInputRef.current?.click();
   };
 
   if (loading) return <p>Loading...</p>;
@@ -108,37 +148,35 @@ const handleAddressChange = (
       </h1>
 
       <div className="rounded-xl border bg-white p-8 shadow-sm">
-
-        <div className="mb-10 flex items-center gap-6">
-
-          <div className="flex h-28 w-28 items-center justify-center overflow-hidden rounded-full border bg-gray-100">
-
-            {formData.avatar ? (
-              <img
-                src={formData.avatar}
-                className="h-full w-full object-cover"
-              />
-            ) : (
-              <span className="text-5xl">
-                👤
-              </span>
-            )}
-
-          </div>
-
-          <div>
-
+       <div className="mb-10 flex justify-center">
+          <div className="relative">
+            <div className="flex h-32 w-32 items-center justify-center overflow-hidden rounded-full border-2 border-gray-300 bg-gray-100">
+              {formData.avatar ? (
+                <img
+                  src={formData.avatar}
+                  alt="Profile"
+                  className="h-full w-full object-cover"
+                />
+              ) : (
+                <span className="text-5xl">👤</span>
+              )}
+            </div>
+            <button
+              type="button"
+              onClick={handleCameraClick}
+              className="absolute bottom-1 right-1 flex h-10 w-10 items-center justify-center rounded-full bg-black text-white shadow-lg transition hover:scale-105"
+            >
+              <Camera size={18} />
+            </button>
             <input
-              name="avatar"
-              value={formData.avatar}
-              onChange={handleChange}
-              placeholder="Avatar URL"
-              className="w-96 rounded-md border p-3"
+              ref={fileInputRef}
+              type="file"
+              accept="image/png,image/jpeg,image/jpg,image/webp"
+              className="hidden"
+              onChange={handleImageSelect}
             />
-
           </div>
-
-        </div>
+      </div>
 
         <h2 className="mb-5 text-xl font-semibold">
           Personal Information
