@@ -4,10 +4,10 @@ import { useState } from "react";
 import { useMutation } from "@apollo/client/react";
 import { useDispatch } from "react-redux";
 import { useRouter } from "next/navigation";
-
 import { SIGNIN_MUTATION } from "@/graphql/mutations/signin";
 import { loginSuccess } from "@/redux/slices/authSlice";
 import Link from "next/link";
+import { toast } from "sonner";
 
 export default function LoginPage() {
   const router = useRouter();
@@ -33,7 +33,7 @@ export default function LoginPage() {
       sessionStorage.setItem("otpSentAt", Date.now().toString());
       router.push("/verify-otp");
     } catch (error: any) {
-      alert(error.message);
+      toast.error(error.message);
     }
   };
 

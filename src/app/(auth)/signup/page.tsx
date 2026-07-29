@@ -6,6 +6,7 @@ import { useDispatch } from "react-redux";
 import { useRouter } from "next/navigation";
 import { SIGNUP_MUTATION } from "@/graphql/mutations/signup"; 
 import { loginSuccess } from "@/redux/slices/authSlice";
+import {toast} from 'sooner';
 
 
 interface SignupResponse {
@@ -66,7 +67,7 @@ export default function SignupPage() {
     router.push("/login");
   } catch (error) {
     if (error instanceof Error) {
-      alert(error.message);
+      toast.error(error.message);
     }
   }
 };

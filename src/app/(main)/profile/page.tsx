@@ -5,11 +5,13 @@ import { useMe } from "@/hooks/useMe";
 import { useUpdateProfile } from "@/hooks/useUpdateProfile";
 import { Camera } from "lucide-react";
 import { uploadImage } from "@/services/cloudinary";
+import { toast } from "sonner";
 
 export default function ProfilePage() {
   const { data, loading } = useMe();
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
+  const [saving, setSaving] = useState(false);
   const [updateProfile, { loading: updating }] = useUpdateProfile();
 
   const [formData, setFormData] = useState({
@@ -84,13 +86,19 @@ const handleAddressChange = (
 };
 
   const handleSave = async () => {
+  if (saving) return;
+
+  setSaving(true);
+
   try {
     let avatarUrl = formData.avatar;
 
+    // Upload image first (if selected)
     if (selectedFile) {
       avatarUrl = await uploadImage(selectedFile);
     }
 
+    // Then update profile
     await updateProfile({
       variables: {
         input: {
@@ -108,10 +116,11 @@ const handleAddressChange = (
       ...prev,
       avatar: avatarUrl,
     }));
-
-    alert("Profile updated successfully!");
+    toast.success("Profile updated successfully!");
   } catch (error: any) {
-    alert(error.message);
+    toast.error(error.message || "Something went wrong.");
+  } finally {
+    setSaving(false);
   }
 };
   const handleImageSelect = (
@@ -122,7 +131,7 @@ const handleAddressChange = (
   if (!file) return;
 
   if (!file.type.startsWith("image/")) {
-    alert("Please select a valid image.");
+    toast.warning("Please select a valid image.");
     return;
   }
 
@@ -162,19 +171,21 @@ const handleAddressChange = (
               )}
             </div>
             <button
-              type="button"
-              onClick={handleCameraClick}
-              className="absolute bottom-1 right-1 flex h-10 w-10 items-center justify-center rounded-full bg-black text-white shadow-lg transition hover:scale-105"
-            >
-              <Camera size={18} />
-            </button>
+            type="button"
+            onClick={handleCameraClick}
+            disabled={saving}
+            className="absolute bottom-1 right-1 flex h-10 w-10 items-center justify-center rounded-full bg-black text-white shadow-lg transition hover:scale-105 disabled:cursor-not-allowed disabled:opacity-50"
+          >
+            <Camera size={18} />
+          </button>
             <input
-              ref={fileInputRef}
-              type="file"
-              accept="image/png,image/jpeg,image/jpg,image/webp"
-              className="hidden"
-              onChange={handleImageSelect}
-            />
+            ref={fileInputRef}
+            type="file"
+            accept="image/png,image/jpeg,image/jpg,image/webp"
+            className="hidden"
+            onChange={handleImageSelect}
+            disabled={saving}
+          />
           </div>
       </div>
 
@@ -272,14 +283,14 @@ const handleAddressChange = (
 
         </div>
 
-        <button
-          type="button"
-          onClick={handleSave}
-          disabled={updating}
-          className="mt-10 rounded-lg bg-black px-8 py-3 text-white disabled:cursor-not-allowed disabled:opacity-50 cursor-pointer"
-        >
-          {updating ? "Saving..." : "Save Changes"}
-        </button>
+     <button
+        type="button"
+        onClick={handleSave}
+        disabled={saving}
+        className="mt-10 cursor-pointer rounded-lg bg-black px-8 py-3 text-white disabled:cursor-not-allowed disabled:opacity-50"
+      >
+        {saving ? "Saving..." : "Save Changes"}
+      </button>
 
       </div>
     </div>

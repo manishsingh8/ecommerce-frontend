@@ -7,6 +7,7 @@ import { useDispatch } from "react-redux";
 import { VERIFY_OTP_MUTATION } from "@/graphql/mutations/verifyOTP";
 import { loginSuccess } from "@/redux/slices/authSlice";
 import { RESEND_LOGIN_OTP } from "@/graphql/mutations/resendOTP";
+import {toast} from 'sooner';
 
 export interface Address {
   id: string;
@@ -130,7 +131,7 @@ export default function VerifyOtpPage() {
 
     router.push("/dashboard");
   } catch (err: any) {
-    alert(err.message);
+    toast.error(err.message);
   }
 };
   const handleResendOTP = async () => {
@@ -140,15 +141,14 @@ export default function VerifyOtpPage() {
         email,
       },
     });
-
-    alert(data?.resendLoginOTP.message);
+    toast.success(data?.resendLoginOTP.message);
 
     sessionStorage.setItem("otpSentAt", Date.now().toString());
 
     setTimeLeft(60);
     setCanResend(false);
   } catch (err: any) {
-    alert(err.message);
+    toast.error(err.message);
   }
 };
 

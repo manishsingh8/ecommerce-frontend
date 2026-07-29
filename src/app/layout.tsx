@@ -1,6 +1,8 @@
 import "./globals.css";
 import ReduxProvider from "@/providers/ReduxProvider";
 import ApolloWrapper from "@/providers/ApolloProvider";
+import { TooltipProvider } from "@/components/ui/tooltip";
+import { Toaster } from "sonner";
 
 export default function RootLayout({
   children,
@@ -11,7 +13,12 @@ export default function RootLayout({
     <html lang="en">
       <body>
         <ReduxProvider>
-          <ApolloWrapper>{children}</ApolloWrapper>
+          <ApolloWrapper>
+            <TooltipProvider>
+              {children}
+               <Toaster richColors position="top-right" />
+            </TooltipProvider>
+          </ApolloWrapper>
         </ReduxProvider>
       </body>
     </html>
