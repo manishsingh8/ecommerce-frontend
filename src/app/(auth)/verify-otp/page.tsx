@@ -7,7 +7,7 @@ import { useDispatch } from "react-redux";
 import { VERIFY_OTP_MUTATION } from "@/graphql/mutations/verifyOTP";
 import { loginSuccess } from "@/redux/slices/authSlice";
 import { RESEND_LOGIN_OTP } from "@/graphql/mutations/resendOTP";
-import {toast} from 'sooner';
+import {toast} from 'sonner';
 
 export interface Address {
   id: string;
