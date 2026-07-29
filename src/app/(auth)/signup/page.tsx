@@ -6,7 +6,7 @@ import { useDispatch } from "react-redux";
 import { useRouter } from "next/navigation";
 import { SIGNUP_MUTATION } from "@/graphql/mutations/signup"; 
 import { loginSuccess } from "@/redux/slices/authSlice";
-import {toast} from 'sooner';
+import {toast} from 'sonner';
 
 
 interface SignupResponse {
